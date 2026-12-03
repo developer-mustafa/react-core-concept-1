@@ -1,63 +1,86 @@
+import { Link } from "react-router-dom";
+
 const LESSONS = [
   {
-    id: "books",
+    id: "usestate",
     badge: "useState",
-    title: "Interactive State & Filters",
+    icon: "⚡",
+    title: "State & Filters",
     description:
-      "Manage search inputs, checkboxes, and UI toggles dynamically with React useState.",
-    targetPage: "books",
+      "Manage search inputs, stock checkboxes, and detail modals dynamically with React useState.",
+    to: "/books",
   },
   {
-    id: "api-books",
+    id: "useeffect",
     badge: "useEffect",
+    icon: "🌐",
     title: "Free External APIs",
     description:
-      "Fetch live books from Open Library and photo cards from Picsum with loading & error handling.",
-    targetPage: "api-books",
+      "Fetch live books and photo cards with loading skeletons, error handling, and AbortController.",
+    to: "/api-books",
   },
   {
-    id: "favorites",
+    id: "props",
     badge: "Props Drilling",
-    title: "Shared Parent-to-Child Data",
+    icon: "🔗",
+    title: "Shared Parent Data",
     description:
-      "Pass favorites state & toggle functions from App down through Pages to Book and Photo cards.",
-    targetPage: "favorites",
+      "Pass favorites and modal callbacks from App down through Pages into reusable Card components.",
+    to: "/favorites",
+  },
+  {
+    id: "router",
+    badge: "React Router",
+    icon: "🧭",
+    title: "Client-Side Routing",
+    description:
+      "Navigate across pages using BrowserRouter, Routes, Route, NavLink, Link, and useLocation.",
+    to: "/photos",
   },
 ];
 
-export default function ConceptCards({ onNavigate }) {
+export default function ConceptCards() {
   return (
-    <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div className="text-center max-w-2xl mx-auto mb-8">
+    <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+      <div className="text-center max-w-2xl mx-auto mb-10 space-y-2.5">
+        <span className="inline-block text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+          What You Will Learn
+        </span>
         <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
           Core React Concepts Inside This App
         </h2>
-        <p className="text-sm text-slate-600 dark:text-slate-400 mt-2">
-          Click any card below to jump straight to its live interactive example.
+        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+          Click any topic card to jump straight to its live interactive route.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {LESSONS.map((item) => (
-          <button
+          <Link
             key={item.id}
-            type="button"
-            onClick={() => onNavigate(item.targetPage)}
-            className="text-left p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-indigo-400 hover:shadow-md transition cursor-pointer"
+            to={item.to}
+            className="group flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-indigo-400 hover:-translate-y-0.5 hover:shadow-md transition"
           >
-            <span className="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400">
-              {item.badge}
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400">
+                  {item.badge}
+                </span>
+                <span className="text-lg">{item.icon}</span>
+              </div>
+
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white mt-4">
+                {item.title}
+              </h3>
+              <p className="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                {item.description}
+              </p>
+            </div>
+
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 mt-5 group-hover:translate-x-0.5 transition">
+              Open Route &rarr;
             </span>
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white mt-3">
-              {item.title}
-            </h3>
-            <p className="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
-              {item.description}
-            </p>
-            <span className="inline-block text-xs font-semibold text-indigo-600 dark:text-indigo-400 mt-4">
-              Open Example &rarr;
-            </span>
-          </button>
+          </Link>
         ))}
       </div>
     </section>

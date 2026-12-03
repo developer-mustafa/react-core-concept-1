@@ -54,7 +54,7 @@ export default function BookCard({
   };
 
   return (
-    <div className="book flex flex-col justify-between bg-white dark:bg-slate-900 min-h-[370px] rounded-xl border border-slate-200 dark:border-slate-800 p-4 w-[280px] text-slate-800 dark:text-slate-100 shadow-sm hover:shadow-md transition">
+    <div className="book flex flex-col justify-between bg-white dark:bg-slate-900 min-h-[370px] rounded-xl border border-slate-200 dark:border-slate-800 p-4 w-full text-slate-800 dark:text-slate-100 shadow-sm hover:shadow-md transition">
       <div>
         <div
           onClick={() => onSelectItem?.(itemData)}

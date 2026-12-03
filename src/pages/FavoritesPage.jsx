@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import PageHeader from "../components/common/PageHeader";
 
 export default function FavoritesPage({
@@ -5,10 +6,9 @@ export default function FavoritesPage({
   onToggleFavorite,
   onSelectItem,
   onClearFavorites,
-  onNavigate,
 }) {
   return (
-    <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+    <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
       <PageHeader
         badge="Topic: Lifted State + Props Drilling + localStorage"
         badgeTone="rose"
@@ -38,24 +38,22 @@ export default function FavoritesPage({
             No saved items yet. Click the ♡ button on any book or photo card!
           </p>
           <div className="flex flex-wrap justify-center gap-3">
-            <button
-              type="button"
-              onClick={() => onNavigate("books")}
-              className="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition cursor-pointer"
+            <Link
+              to="/books"
+              className="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition"
             >
               Browse Books
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate("photos")}
-              className="px-4 py-2 rounded-lg text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer"
+            </Link>
+            <Link
+              to="/photos"
+              className="px-4 py-2 rounded-lg text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition"
             >
               Browse Photo Cards
-            </button>
+            </Link>
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {favorites.map((item) => (
             <div
               key={item.id}

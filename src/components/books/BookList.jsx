@@ -65,7 +65,7 @@ export default function BookList({
           </p>
         </div>
       ) : (
-        <div className="book-list flex flex-wrap gap-5 justify-center">
+        <div className="book-list grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {visibleBooks.map((book) => (
             <BookCard
               key={book.id}

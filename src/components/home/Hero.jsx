@@ -1,9 +1,7 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
-// Props received via HomePage from App.jsx:
-// - name: developer/site owner name
-// - onNavigate: callback to jump to another page
-export default function Hero({ name, onNavigate }) {
+export default function Hero({ name }) {
   const [copied, setCopied] = useState(false);
   const email = "mustafa@example.com";
 
@@ -14,19 +12,16 @@ export default function Hero({ name, onNavigate }) {
   };
 
   return (
-    <section
-      id="home"
-      className="relative overflow-hidden bg-white dark:bg-slate-950 py-16 sm:py-24 transition-colors duration-300"
-    >
+    <section className="relative overflow-hidden bg-white dark:bg-slate-950 border-b border-slate-200/80 dark:border-slate-800/80 py-20 sm:py-24 transition-colors duration-300">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[42rem] h-[22rem] rounded-full bg-indigo-500/10 blur-3xl"
+        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[46rem] h-[24rem] rounded-full bg-indigo-500/10 blur-3xl"
       />
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           {/* Left Column */}
-          <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div className="lg:col-span-7 space-y-7 text-center lg:text-left">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/70">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -35,47 +30,64 @@ export default function Hero({ name, onNavigate }) {
               Beginner-Friendly React Playground
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
-              Learn React with{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-cyan-500 dark:from-indigo-400 dark:to-cyan-400">
-                {name}
-              </span>
-            </h1>
+            <div className="space-y-4">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
+                Learn React with{" "}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-cyan-500 dark:from-indigo-400 dark:to-cyan-400">
+                  {name}
+                </span>
+              </h1>
 
-            <p className="text-lg sm:text-xl font-medium text-slate-700 dark:text-slate-300">
-              Props Drilling &bull; useState &bull; useEffect &bull; Free External APIs
-            </p>
-            <p className="max-w-2xl mx-auto lg:mx-0 text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-              Explore real-world interactive components: filter a local bookstore with{" "}
-              <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 text-sm">
-                useState
-              </code>
-              , fetch live books and photo cards with{" "}
-              <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 text-sm">
-                useEffect
-              </code>
-              , and share favorites across pages using props drilling.
-            </p>
+              <p className="text-base sm:text-lg font-medium text-slate-700 dark:text-slate-300">
+                React Router &bull; Props Drilling &bull; useState &bull; useEffect
+              </p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-              <button
-                type="button"
-                onClick={() => onNavigate("books")}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-md shadow-indigo-600/20 transition cursor-pointer"
+              <p className="max-w-xl mx-auto lg:mx-0 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                Explore real interactive pages: filter local books with{" "}
+                <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 text-sm">
+                  useState
+                </code>
+                , fetch live books and photos with{" "}
+                <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 text-sm">
+                  useEffect
+                </code>
+                , and navigate smoothly using React Router.
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+              <Link
+                to="/books"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-md shadow-indigo-600/20 transition"
               >
                 Explore Local Books
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
-              </button>
+              </Link>
 
-              <button
-                type="button"
-                onClick={() => onNavigate("api-books")}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition cursor-pointer"
+              <Link
+                to="/api-books"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition"
               >
                 Try Live Books API
-              </button>
+              </Link>
+            </div>
+
+            {/* Quick Highlights */}
+            <div className="grid grid-cols-3 gap-4 pt-4 max-w-md mx-auto lg:mx-0 border-t border-slate-200/80 dark:border-slate-800/80">
+              <div>
+                <p className="text-xl font-bold text-slate-900 dark:text-white">5</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">Routed Pages</p>
+              </div>
+              <div>
+                <p className="text-xl font-bold text-slate-900 dark:text-white">2</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">Free Live APIs</p>
+              </div>
+              <div>
+                <p className="text-xl font-bold text-slate-900 dark:text-white">0</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">API Keys Needed</p>
+              </div>
             </div>
           </div>
 
@@ -100,14 +112,17 @@ export default function Hero({ name, onNavigate }) {
                   author: <span className="text-emerald-400">&apos;{name}&apos;</span>,
                 </p>
                 <p className="pl-4">
-                  state: <span className="text-emerald-400">&apos;useState for filters &amp; UI&apos;</span>,
+                  router: <span className="text-emerald-400">&apos;react-router-dom&apos;</span>,
                 </p>
                 <p className="pl-4">
-                  effects: <span className="text-emerald-400">&apos;useEffect for free APIs&apos;</span>,
+                  state: <span className="text-emerald-400">&apos;useState + Modal&apos;</span>,
+                </p>
+                <p className="pl-4">
+                  effects: <span className="text-emerald-400">&apos;useEffect + Cache&apos;</span>,
                 </p>
                 <p className="pl-4">
                   apis: [<span className="text-amber-300">&apos;OpenLibrary&apos;</span>,{" "}
-                  <span className="text-amber-300">&apos;Picsum Photos&apos;</span>],
+                  <span className="text-amber-300">&apos;Picsum&apos;</span>],
                 </p>
                 <p className="pl-4">
                   propsDrilling: <span className="text-indigo-400">true</span>

@@ -3,7 +3,7 @@ import PhotoGallery from "../components/photos/PhotoGallery";
 
 export default function PhotosPage({ favoriteIds, onToggleFavorite, onSelectItem }) {
   return (
-    <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+    <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
       <PageHeader
         badge="Topic: useEffect Pagination + Free Photo API"
         badgeTone="cyan"
