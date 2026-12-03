@@ -4,6 +4,7 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/react-core-concept-1/',
   devtools: {
     // Remove this `apply` property to enable devtools for build as well
     apply: 'serve',
