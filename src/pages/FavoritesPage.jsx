@@ -3,6 +3,7 @@ import PageHeader from "../components/common/PageHeader";
 export default function FavoritesPage({
   favorites,
   onToggleFavorite,
+  onSelectItem,
   onClearFavorites,
   onNavigate,
 }) {
@@ -61,7 +62,10 @@ export default function FavoritesPage({
               className="flex flex-col justify-between bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm"
             >
               <div>
-                <div className="relative h-44 bg-slate-100 dark:bg-slate-800 flex items-center justify-center overflow-hidden">
+                <div
+                  onClick={() => onSelectItem?.(item)}
+                  className="relative h-44 bg-slate-100 dark:bg-slate-800 flex items-center justify-center overflow-hidden cursor-pointer"
+                >
                   {item.image ? (
                     <img
                       src={item.image}
@@ -90,18 +94,30 @@ export default function FavoritesPage({
               </div>
 
               <div className="px-4 pb-4 flex items-center justify-between gap-2">
-                {item.url ? (
-                  <a
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
-                  >
-                    Open Source &rarr;
-                  </a>
-                ) : (
-                  <span className="text-xs text-slate-400">Local item</span>
-                )}
+                <div className="flex items-center gap-3">
+                  {onSelectItem && (
+                    <button
+                      type="button"
+                      onClick={() => onSelectItem(item)}
+                      className="text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 cursor-pointer"
+                    >
+                      Details
+                    </button>
+                  )}
+
+                  {item.url ? (
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+                    >
+                      Open Source &rarr;
+                    </a>
+                  ) : (
+                    <span className="text-xs text-slate-400">Local item</span>
+                  )}
+                </div>
 
                 <button
                   type="button"

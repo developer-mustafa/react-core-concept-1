@@ -7,7 +7,11 @@ import ApiBookCard from "./ApiBookCard";
 const QUICK_TOPICS = ["react", "javascript", "python", "islamic history", "clean code"];
 
 // useEffect + Free External API Example (Open Library)
-export default function ApiBookList({ favoriteIds = [], onToggleFavorite }) {
+export default function ApiBookList({
+  favoriteIds = [],
+  onToggleFavorite,
+  onSelectItem,
+}) {
   const [inputText, setInputText] = useState("react");
   const [searchTerm, setSearchTerm] = useState("react");
   const [books, setBooks] = useState([]);
@@ -111,6 +115,7 @@ export default function ApiBookList({ favoriteIds = [], onToggleFavorite }) {
               doc={doc}
               isFavorite={favoriteIds.includes(`api-${doc.key}`)}
               onToggleFavorite={onToggleFavorite}
+              onSelectItem={onSelectItem}
             />
           ))}
         </div>

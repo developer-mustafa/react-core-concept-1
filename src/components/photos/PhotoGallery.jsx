@@ -5,7 +5,11 @@ import ErrorBanner from "../common/ErrorBanner";
 import PhotoCard from "./PhotoCard";
 
 // useEffect Pagination + Free External API Example (Picsum Photos)
-export default function PhotoGallery({ favoriteIds = [], onToggleFavorite }) {
+export default function PhotoGallery({
+  favoriteIds = [],
+  onToggleFavorite,
+  onSelectItem,
+}) {
   const [page, setPage] = useState(1);
   const [photos, setPhotos] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -84,6 +88,7 @@ export default function PhotoGallery({ favoriteIds = [], onToggleFavorite }) {
               photo={photo}
               isFavorite={favoriteIds.includes(`photo-${photo.id}`)}
               onToggleFavorite={onToggleFavorite}
+              onSelectItem={onSelectItem}
             />
           ))}
         </div>

@@ -8,6 +8,7 @@ import BookCard from "./BookCard";
 export default function BookList({
   favoriteIds = [],
   onToggleFavorite,
+  onSelectItem,
   limit,
   showFilters = true,
 }) {
@@ -71,6 +72,7 @@ export default function BookList({
               {...book}
               isFavorite={favoriteIds.includes(`local-${book.id}`)}
               onToggleFavorite={onToggleFavorite}
+              onSelectItem={onSelectItem}
             />
           ))}
         </div>

@@ -7,6 +7,7 @@ export default function HomePage({
   onNavigate,
   favoriteIds,
   onToggleFavorite,
+  onSelectItem,
 }) {
   return (
     <div>
@@ -38,6 +39,7 @@ export default function HomePage({
           showFilters={false}
           favoriteIds={favoriteIds}
           onToggleFavorite={onToggleFavorite}
+          onSelectItem={onSelectItem}
         />
       </section>
     </div>

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { FAVORITES_STORAGE_KEY, NAV_ITEMS } from "./data/navigation";
 import Layout from "./components/layout/Layout";
+import DetailModal from "./components/common/DetailModal";
 import HomePage from "./pages/HomePage";
 import BooksPage from "./pages/BooksPage";
 import ApiBooksPage from "./pages/ApiBooksPage";
@@ -9,6 +10,7 @@ import FavoritesPage from "./pages/FavoritesPage";
 
 const App = () => {
   const [activePage, setActivePage] = useState("home");
+  const [selectedItem, setSelectedItem] = useState(null);
 
   const [favorites, setFavorites] = useState(() => {
     try {
@@ -59,6 +61,7 @@ const App = () => {
           onNavigate={setActivePage}
           favoriteIds={favoriteIds}
           onToggleFavorite={handleToggleFavorite}
+          onSelectItem={setSelectedItem}
         />
       )}
 
@@ -66,6 +69,7 @@ const App = () => {
         <BooksPage
           favoriteIds={favoriteIds}
           onToggleFavorite={handleToggleFavorite}
+          onSelectItem={setSelectedItem}
         />
       )}
 
@@ -73,6 +77,7 @@ const App = () => {
         <ApiBooksPage
           favoriteIds={favoriteIds}
           onToggleFavorite={handleToggleFavorite}
+          onSelectItem={setSelectedItem}
         />
       )}
 
@@ -80,6 +85,7 @@ const App = () => {
         <PhotosPage
           favoriteIds={favoriteIds}
           onToggleFavorite={handleToggleFavorite}
+          onSelectItem={setSelectedItem}
         />
       )}
 
@@ -87,10 +93,19 @@ const App = () => {
         <FavoritesPage
           favorites={favorites}
           onToggleFavorite={handleToggleFavorite}
+          onSelectItem={setSelectedItem}
           onClearFavorites={handleClearFavorites}
           onNavigate={setActivePage}
         />
       )}
+
+      {/* Single Reusable Modal for Books, API Books, Photo Cards, and Favorites */}
+      <DetailModal
+        item={selectedItem}
+        onClose={() => setSelectedItem(null)}
+        isFavorite={selectedItem ? favoriteIds.includes(selectedItem.id) : false}
+        onToggleFavorite={handleToggleFavorite}
+      />
     </Layout>
   );
 };

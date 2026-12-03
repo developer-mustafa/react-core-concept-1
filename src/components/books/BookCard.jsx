@@ -18,26 +18,48 @@ export default function BookCard({
   productUrl,
   isFavorite = false,
   onToggleFavorite,
+  onSelectItem,
 }) {
   const formattedPrice = formatCurrency(price, currency);
+  const formattedOriginalPrice = formatCurrency(originalPrice, currency);
+  const stockLabel =
+    inStock === null
+      ? "Availability unknown"
+      : inStock
+        ? "In Stock"
+        : "Out of Stock";
 
-  const handleFavoriteClick = () => {
-    if (!onToggleFavorite) return;
-    onToggleFavorite({
-      id: `local-${id}`,
-      type: "Book",
-      title: name,
-      subtitle: author,
-      image: imgUrl,
-      url: productUrl,
-      priceLabel: formattedPrice,
-    });
+  const itemData = {
+    id: `local-${id}`,
+    type: "Book",
+    title: name,
+    subtitle: author,
+    image: imgUrl,
+    url: productUrl,
+    priceLabel: formattedPrice,
+    details: [
+      { label: "Book ID", value: `#${id}` },
+      { label: "Price", value: formattedPrice },
+      { label: "Original Price", value: formattedOriginalPrice },
+      { label: "Discount", value: discount > 0 ? `${discount}% OFF` : "No discount" },
+      { label: "Availability", value: stockLabel },
+      {
+        label: "Rating & Reviews",
+        value:
+          rating !== null
+            ? `⭐ ${rating}/5 (${reviewCount} reviews)`
+            : `${reviewCount} reviews`,
+      },
+    ],
   };
 
   return (
     <div className="book flex flex-col justify-between bg-white dark:bg-slate-900 min-h-[370px] rounded-xl border border-slate-200 dark:border-slate-800 p-4 w-[280px] text-slate-800 dark:text-slate-100 shadow-sm hover:shadow-md transition">
       <div>
-        <div className="relative mb-3 rounded-lg bg-slate-100 dark:bg-slate-800 h-44 flex items-center justify-center overflow-hidden">
+        <div
+          onClick={() => onSelectItem?.(itemData)}
+          className="relative mb-3 rounded-lg bg-slate-100 dark:bg-slate-800 h-44 flex items-center justify-center overflow-hidden cursor-pointer"
+        >
           {imgUrl ? (
             <img
               src={imgUrl}
@@ -54,7 +76,10 @@ export default function BookCard({
           {onToggleFavorite && (
             <FavoriteButton
               isFavorite={isFavorite}
-              onClick={handleFavoriteClick}
+              onClick={(e) => {
+                e.stopPropagation();
+                onToggleFavorite(itemData);
+              }}
               className="absolute top-2 right-2"
             />
           )}
@@ -95,27 +120,31 @@ export default function BookCard({
                 : "text-rose-500"
           }`}
         >
-          {inStock === null
-            ? "Availability unknown"
-            : inStock
-              ? "In Stock"
-              : "Out of Stock"}
+          {stockLabel}
         </p>
 
-        {productUrl ? (
-          <a
-            href={productUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block text-center bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold py-2 rounded-lg mt-3 transition"
-          >
-            View Book
-          </a>
-        ) : (
-          <span className="block text-center bg-slate-100 dark:bg-slate-800 text-slate-400 text-sm font-medium py-2 rounded-lg mt-3">
-            No External Link
-          </span>
-        )}
+        <div className="flex items-center gap-2 mt-3">
+          {onSelectItem && (
+            <button
+              type="button"
+              onClick={() => onSelectItem(itemData)}
+              className="flex-1 text-center bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold py-2 rounded-lg transition cursor-pointer"
+            >
+              Details
+            </button>
+          )}
+
+          {productUrl && (
+            <a
+              href={productUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 text-center bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold py-2 rounded-lg transition"
+            >
+              Buy / View
+            </a>
+          )}
+        </div>
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
 import PageHeader from "../components/common/PageHeader";
 import ApiBookList from "../components/books/ApiBookList";
 
-export default function ApiBooksPage({ favoriteIds, onToggleFavorite }) {
+export default function ApiBooksPage({ favoriteIds, onToggleFavorite, onSelectItem }) {
   return (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
       <PageHeader
@@ -21,7 +21,11 @@ export default function ApiBooksPage({ favoriteIds, onToggleFavorite }) {
         }
       />
 
-      <ApiBookList favoriteIds={favoriteIds} onToggleFavorite={onToggleFavorite} />
+      <ApiBookList
+        favoriteIds={favoriteIds}
+        onToggleFavorite={onToggleFavorite}
+        onSelectItem={onSelectItem}
+      />
     </section>
   );
 }

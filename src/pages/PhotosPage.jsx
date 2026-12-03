@@ -1,7 +1,7 @@
 import PageHeader from "../components/common/PageHeader";
 import PhotoGallery from "../components/photos/PhotoGallery";
 
-export default function PhotosPage({ favoriteIds, onToggleFavorite }) {
+export default function PhotosPage({ favoriteIds, onToggleFavorite, onSelectItem }) {
   return (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
       <PageHeader
@@ -19,7 +19,11 @@ export default function PhotosPage({ favoriteIds, onToggleFavorite }) {
         }
       />
 
-      <PhotoGallery favoriteIds={favoriteIds} onToggleFavorite={onToggleFavorite} />
+      <PhotoGallery
+        favoriteIds={favoriteIds}
+        onToggleFavorite={onToggleFavorite}
+        onSelectItem={onSelectItem}
+      />
     </section>
   );
 }

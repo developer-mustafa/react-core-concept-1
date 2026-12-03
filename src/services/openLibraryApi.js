@@ -1,5 +1,5 @@
 const OPEN_LIBRARY_BASE = "https://openlibrary.org";
-const BOOK_FIELDS = "key,title,author_name,cover_i,first_publish_year";
+const BOOK_FIELDS = "key,title,author_name,cover_i,first_publish_year,edition_count";
 
 // Simple in-memory cache so repeated searches/topics load instantly
 const searchCache = new Map();
