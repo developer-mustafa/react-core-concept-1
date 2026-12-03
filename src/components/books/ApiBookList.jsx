@@ -23,7 +23,7 @@ export default function ApiBookList({ favoriteIds = [], onToggleFavorite }) {
 
       try {
         const docs = await searchOpenLibraryBooks(searchTerm, {
-          limit: 12,
+          limit: 9,
           signal: controller.signal,
         });
         setBooks(docs);

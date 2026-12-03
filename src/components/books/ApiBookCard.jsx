@@ -33,6 +33,7 @@ export default function ApiBookCard({ doc, isFavorite, onToggleFavorite }) {
             <img
               src={coverUrl}
               alt={doc.title}
+              loading="lazy"
               className="w-full h-full object-contain p-2"
             />
           ) : (
