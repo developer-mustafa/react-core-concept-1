@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router";
 import { FAVORITES_STORAGE_KEY, NAV_ITEMS } from "./data/navigation";
 import Layout from "./components/layout/Layout";
 import DetailModal from "./components/common/DetailModal";

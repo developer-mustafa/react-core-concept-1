@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router";
 
 // Uses React Router <Link> and <NavLink> for client-side navigation
 export default function Header({ navItems, favoriteCount }) {

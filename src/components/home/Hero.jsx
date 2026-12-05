@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 
 export default function Hero({ name }) {
   const [copied, setCopied] = useState(false);
@@ -112,7 +112,7 @@ export default function Hero({ name }) {
                   author: <span className="text-emerald-400">&apos;{name}&apos;</span>,
                 </p>
                 <p className="pl-4">
-                  router: <span className="text-emerald-400">&apos;react-router-dom&apos;</span>,
+                  router: <span className="text-emerald-400">&apos;react-router&apos;</span>,
                 </p>
                 <p className="pl-4">
                   state: <span className="text-emerald-400">&apos;useState + Modal&apos;</span>,
